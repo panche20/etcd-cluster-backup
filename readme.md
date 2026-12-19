@@ -58,6 +58,23 @@ etcdctl version
 rm -rf etcd-${ETCD_VER}-linux-amd64*
 ```
 
+**Install etcdutl for v3.6.0**
+
+```
+ETCD_VER=v3.6.4
+
+curl -LO \
+  https://github.com/etcd-io/etcd/releases/download/${ETCD_VER}/etcd-${ETCD_VER}-linux-amd64.tar.gz
+
+tar -xzf etcd-${ETCD_VER}-linux-amd64.tar.gz
+
+sudo install -m 0755 \
+  etcd-${ETCD_VER}-linux-amd64/etcdutl \
+  /usr/local/bin/etcdutl
+
+etcdutl version
+```
+
 ### Step 3 : The Backup
 
 **Verify ETCD Pod Health**
